@@ -9,10 +9,12 @@
     "downpen": "app.js"
   },
   "scripts": {
-    "download": "node app.js"
+    "download": "node app.js",
+    "build:extensions": "node scripts/build-extensions.js",
+    "lint:extensions": "eslint extension/src/*.js scripts/build-extensions.js"
   },
   "engines": {
-    "node": ">=8.11.2"
+    "node": ">=18"
   },
   "repository": {
     "type": "git",
@@ -27,7 +29,7 @@
   "dependencies": {
     "dateformat": "^5.0.3",
     "path": "^0.12.7",
-    "puppeteer": "^18.0.5"
+    "puppeteer": "^24.43.1"
   },
   "devDependencies": {
     "eslint": "^8.24.0"

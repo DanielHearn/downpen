@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Downpen backup</title>
+    <link rel="stylesheet" href="manager.css">
+  </head>
+  <body>
+    <main>
+      <h1>Downpen backup</h1>
+      <p id="intro"></p>
+      <p id="status" role="status">Ready to scan this profile's public Pens.</p>
+      <progress id="progress" hidden></progress>
+      <ol id="results" aria-live="polite"></ol>
+      <div class="actions">
+        <button id="start" type="button">Start backup</button>
+        <button id="stop" type="button" disabled>Stop backup</button>
+      </div>
+      <p class="note">
+        Exports are saved using your browser's normal download settings. You
+        must be signed in to CodePen in this browser.
+      </p>
+    </main>
+    <script src="manager.js"></script>
+  </body>
+</html>

@@ -5,6 +5,12 @@
     },
     "extends": "eslint:recommended",
     "overrides": [
+        {
+            "files": ["extension/src/*.js"],
+            "env": {
+                "browser": true
+            }
+        }
     ],
     "parserOptions": {
         "ecmaVersion": "latest",

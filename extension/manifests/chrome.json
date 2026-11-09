@@ -1,0 +1,20 @@
+{
+  "manifest_version": 3,
+  "name": "Downpen",
+  "version": "1.0.0",
+  "description": "Export your public CodePen Pens using your signed-in browser session.",
+  "permissions": [
+    "tabs",
+    "scripting",
+    "downloads"
+  ],
+  "host_permissions": [
+    "https://codepen.io/*",
+    "https://www.codepen.io/*",
+    "https://*.codepen.io/*"
+  ],
+  "action": {
+    "default_title": "Downpen",
+    "default_popup": "popup.html"
+  }
+}

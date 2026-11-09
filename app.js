@@ -10,6 +10,7 @@ const args = process.argv.slice(2);
 const now = new Date();
 const formattedDate = dateFormat(now, 'yyyy_mm_dd_HH-MM');
 const maxRetries = 4;
+const sleep = (milliseconds) => new Promise(resolve => setTimeout(resolve, milliseconds));
 
 let username = null;
 let password = null;
@@ -40,12 +41,12 @@ async function initialize () {
     const userExists = await checkUserPage(userPage);
     if (!userExists) {
       console.error(`Username ${username} does not exist on Codepen`);
-      await browser.close();
-      return false;
+      //await browser.close();
+      //return false;
     }
     console.log(`Username ${username} exists`)
 
-    const loggedIn = await login(username, password)
+    /*const loggedIn = await login(username, password)
     if (!loggedIn) {
       console.error(`Failed to login as ${username}`);
       await browser.close();
@@ -56,8 +57,8 @@ async function initialize () {
       waitUntil: 'networkidle2',
     });
     await downloadPens(username)
-    await page.waitForTimeout(randomNumber(15000, 25000));
-    await browser.close();
+    await sleep(randomNumber(15000, 25000));
+    await browser.close();*/
   } else {
     console.error('Missing Codepen username, email, password within arguments');
     return false;
@@ -96,7 +97,7 @@ async function login () {
   await page.focus(passSelector);
   await page.keyboard.type(password);
   await page.click('#log-in-button');
-  await page.waitForTimeout(randomNumber(4000, 7000));
+  await sleep(randomNumber(4000, 7000));
   await page.waitForSelector('.logged-in');
 
   const totalPens = downloadPens.length + erroredPens.length;
@@ -134,7 +135,7 @@ async function initializeFolders () {
 
 async function downloadPens () {
   await initializeFolders();
-  await page.waitForTimeout(randomNumber(4000, 7000));
+  await sleep(randomNumber(4000, 7000));
   let nextPageAvailable = true;
   let pageNumber = 1;
   // Iterate though each page, keeping the pen list page open
@@ -183,9 +184,9 @@ async function downloadPens () {
 
     if (nextPageAvailable) {
       console.log('Next page available');
-      await page.waitForTimeout(randomNumber(1500, 3000));
+      await sleep(randomNumber(1500, 3000));
       await page.click('[data-direction="next"]');
-      await page.waitForTimeout(randomNumber(3000, 6000));
+      await sleep(randomNumber(3000, 6000));
       pageNumber++;
     } else {
       console.log('Finished downloading, no more pages available');
@@ -211,13 +212,14 @@ async function downloadPen (url) {
       waitUntil: 'networkidle2',
     });
     // Click export button on bottom right of footer
-    const linkHandlers = await penPage.$x("//button[contains(text(), 'Export')]");
-    if (linkHandlers.length > 0) {
+    const exportButton = await penPage.$('::-p-xpath(//button[contains(text(), "Export")])');
+    if (exportButton) {
       console.log(`Found export link for: ${url}`);
-      await linkHandlers[0].click();
+      await exportButton.click();
+      await exportButton.dispose();
       // Click export to zip which should start download
       await penPage.click('[data-test-id="export-zip"]');
-      await penPage.waitForTimeout(randomNumber(2500, 5000));
+      await sleep(randomNumber(2500, 5000));
       await penPage.close();
       return true;
     } else {
