@@ -11,7 +11,7 @@
   "scripts": {
     "download": "node app.js",
     "build:extensions": "node scripts/build-extensions.js",
-    "lint:extensions": "eslint extension/src/*.js scripts/build-extensions.js"
+    "lint:extensions": "eslint extension/src/*.js extension/chrome/*.js scripts/build-extensions.js"
   },
   "engines": {
     "node": ">=18"

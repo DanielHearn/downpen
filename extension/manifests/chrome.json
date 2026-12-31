@@ -3,10 +3,12 @@
   "name": "Downpen",
   "version": "1.0.0",
   "description": "Export your public CodePen Pens using your signed-in browser session.",
+  "minimum_chrome_version": "116",
   "permissions": [
     "tabs",
     "scripting",
-    "downloads"
+    "downloads",
+    "sidePanel"
   ],
   "host_permissions": [
     "https://codepen.io/*",
@@ -14,7 +16,12 @@
     "https://*.codepen.io/*"
   ],
   "action": {
-    "default_title": "Downpen",
-    "default_popup": "popup.html"
+    "default_title": "Open Downpen side panel"
+  },
+  "background": {
+    "service_worker": "service-worker.js"
+  },
+  "side_panel": {
+    "default_path": "manager.html"
   }
 }

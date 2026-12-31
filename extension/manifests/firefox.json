@@ -19,8 +19,13 @@
       "strict_min_version": "128.0"
     }
   },
+  "sidebar_action": {
+    "default_title": "Downpen",
+    "default_panel": "manager.html",
+    "open_at_install": false
+  },
   "action": {
     "default_title": "Downpen",
-    "default_popup": "popup.html"
+    "default_popup": "manager.html?popup=1"
   }
 }

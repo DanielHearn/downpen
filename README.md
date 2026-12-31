@@ -4,6 +4,13 @@
 The browser extension uses your existing CodePen session and CodePen's own
 export controls. It does not ask for or store your password.
 
+## Before you use Downpen
+
+- **Downpen is an unofficial tool.** It is not affiliated with, endorsed by or
+  supported by CodePen.
+- **You use it at your own risk.** It is provided "as is", without warranty of
+  any kind, and you are responsible for how you use it.
+
 ## Build and install the extension
 
 1. Run `npm install`.
@@ -16,14 +23,27 @@ export controls. It does not ask for or store your password.
    page. Downpen scans `/<username>/pens/public?grid_type=LIST`, clicks the
    listing's Next button after each page, and stops when the button is absent
    or disabled.
-5. Click Downpen, choose **Continue**, then choose **Start backup**. The backup
-   manager and CodePen pages open in background tabs, so your current tab stays
-   in front; switch to the manager tab if you want to monitor progress.
+5. In Firefox, open Downpen from the toolbar for a quick popup, or open it from
+   the sidebar menu for a persistent panel that stays open while you switch
+   tabs. Chrome opens Downpen in the Side panel. Enter your CodePen username if
+   it is not detected automatically, then choose **Start backup**. Starting
+   from the Firefox toolbar popup opens a Downpen tab for the backup, so it
+   continues if you switch away or the popup closes.
 
 Pens are exported one at a time through CodePen's Export > Export ZIP controls.
-Downloads use the browser's normal download location and settings. Keep the
-backup tab open until it reports completion. **Stop backup** prevents further
-exports after the current download finishes.
+On free accounts CodePen shows an ad with a countdown before each download;
+Downpen waits for it to finish, so allow about 27 seconds per Pen. Downpen
+shows an estimated time remaining, which adjusts as Pens finish.
+ZIPs are saved inside your download location, in a folder named from **Folder
+name** (default `downpen`) plus the date and time the backup started, such as
+`downpen_2026_12_31_14-05`. Keep the Downpen tab or panel open until it reports
+completion; closing it stops the backup. **Downpen opens a separate minimized
+window, then opens and closes a CodePen tab in it for every Pen.** Leave that
+window alone; it closes when the backup ends, and you can carry on browsing in
+the meantime. A failed Pen or profile scan is tried up to three times. The
+backup stops early if CodePen shows a browser check or three Pens in a row
+fail. **Stop backup** prevents further exports after the
+current download finishes.
 
 The extension needs access to CodePen pages to read the public-Pens list and
 operate the export controls. It uses the downloads permission to report when

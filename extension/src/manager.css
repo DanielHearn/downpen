@@ -1,30 +1,131 @@
+:root {
+  color-scheme: light dark;
+  --paper: #fff;
+  --ink: #101218;
+  --muted: #575c69;
+  --line: #101218;
+  --cobalt: #1f3fd1;
+  --signal: #ffd400;
+  --fail: #c4161c;
+  --condensed: "Bahnschrift", "Roboto Condensed", "Arial Narrow", sans-serif;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #14161c;
+    --ink: #eef0f5;
+    --muted: #a5abb9;
+    --line: #6c7385;
+    --fail: #ff7a7f;
+  }
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
 body {
-  max-width: 760px;
-  margin: 40px auto;
-  padding: 0 20px;
-  color: #202124;
+  min-width: 320px;
+  max-width: 520px;
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
   font-family: system-ui, sans-serif;
-  font-size: 15px;
-  line-height: 1.5;
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+header {
+  padding: 20px 18px 16px;
+  background: var(--cobalt);
+  color: #fff;
 }
 
 h1 {
-  margin-bottom: 4px;
+  display: flex;
+  justify-content: space-between;
+  margin: 0;
+  font: 700 40px/1 var(--condensed);
+  font-stretch: condensed;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
 }
 
-#status {
-  min-height: 1.5em;
-  font-weight: 600;
+h1 span {
+  color: var(--signal);
 }
 
-progress {
+#intro {
+  margin: 8px 0 0;
+}
+
+main {
+  padding: 4px 18px 18px;
+}
+
+label {
+  display: block;
+  margin: 16px 0 6px;
+  font: 600 16px var(--condensed);
+}
+
+input {
   width: 100%;
+  padding: 9px 10px;
+  border: 2px solid var(--line);
+  border-radius: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
 }
 
-#results {
-  max-height: 45vh;
-  overflow: auto;
-  padding-left: 24px;
+input:focus-visible,
+button:focus-visible {
+  outline: 3px solid var(--signal);
+  outline-offset: 2px;
+}
+
+input:disabled {
+  opacity: 0.55;
+}
+
+.hint,
+.note {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.hint {
+  margin: 4px 0 0;
+}
+
+/* Hazard tape marks the one thing to read before starting. */
+.warning {
+  margin: 20px 0 14px;
+  border: 2px solid var(--line);
+}
+
+.warning::before {
+  content: "";
+  display: block;
+  height: 10px;
+  background: repeating-linear-gradient(-45deg, var(--signal) 0 10px, #101218 10px 20px);
+}
+
+.warning strong {
+  display: block;
+  padding: 8px 10px 0;
+  font: 700 16px var(--condensed);
+}
+
+.warning p {
+  margin: 2px 0 0;
+  padding: 0 10px 10px;
+  font-size: 13px;
 }
 
 .actions {
@@ -33,26 +134,103 @@ progress {
 }
 
 button {
-  padding: 9px 14px;
-  border: 0;
-  border-radius: 4px;
-  background: #1867d2;
-  color: white;
+  padding: 11px 14px;
+  border: 2px solid var(--cobalt);
+  border-radius: 0;
+  background: var(--cobalt);
+  color: #fff;
   cursor: pointer;
-  font: inherit;
+  font: 700 16px var(--condensed);
+}
+
+#start {
+  flex: 1;
+}
+
+#stop {
+  border-color: var(--line);
+  background: transparent;
+  color: var(--ink);
 }
 
 button:disabled {
   cursor: default;
-  opacity: 0.55;
+  opacity: 0.4;
 }
 
-#stop {
-  background: #5f6368;
+#status {
+  margin: 18px 0 8px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+progress {
+  appearance: none;
+  display: block;
+  width: 100%;
+  height: 16px;
+  border: 2px solid var(--line);
+  background: transparent;
+}
+
+progress::-webkit-progress-bar {
+  background: transparent;
+}
+
+progress::-webkit-progress-value {
+  background: var(--cobalt);
+}
+
+progress::-moz-progress-bar {
+  background: var(--cobalt);
+}
+
+/* While the Pens are still being counted there is no value to show. */
+progress:indeterminate {
+  background: repeating-linear-gradient(-45deg, var(--cobalt) 0 8px, transparent 8px 16px);
+}
+
+#estimate {
+  margin: 8px 0 0;
+  font-variant-numeric: tabular-nums;
+}
+
+#results {
+  max-height: 40vh;
+  margin: 12px 0 0;
+  padding: 0;
+  overflow: auto;
+  list-style: none;
+  font-size: 13px;
+}
+
+#results:not(:empty) {
+  border-top: 2px solid var(--line);
+}
+
+#results li {
+  padding: 6px 0 6px 20px;
+  border-bottom: 1px solid color-mix(in srgb, var(--line) 25%, transparent);
+  overflow-wrap: anywhere;
+  text-indent: -20px;
+}
+
+#results li::before {
+  content: "✓";
+  display: inline-block;
+  width: 20px;
+  text-indent: 0;
+  font-weight: 700;
+}
+
+#results li.failed {
+  color: var(--fail);
+}
+
+#results li.failed::before {
+  content: "✕";
 }
 
 .note {
-  margin-top: 24px;
-  color: #5f6368;
-  font-size: 13px;
+  margin: 20px 0 0;
 }

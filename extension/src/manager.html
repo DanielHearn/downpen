@@ -3,23 +3,47 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Downpen backup</title>
+    <title>Downpen</title>
     <link rel="stylesheet" href="manager.css">
   </head>
   <body>
-    <main>
-      <h1>Downpen backup</h1>
+    <header>
+      <h1>Downpen<span aria-hidden="true">↓</span></h1>
       <p id="intro"></p>
-      <p id="status" role="status">Ready to scan this profile's public Pens.</p>
-      <progress id="progress" hidden></progress>
-      <ol id="results" aria-live="polite"></ol>
+    </header>
+    <main>
+      <label for="username">CodePen username</label>
+      <input
+        id="username"
+        name="username"
+        type="text"
+        autocomplete="username"
+        placeholder="your-username"
+      >
+      <div id="folder-field">
+        <label for="folder">Folder name</label>
+        <input id="folder" name="folder" type="text" placeholder="downpen" aria-describedby="folder-hint">
+        <p id="folder-hint" class="hint">Saved in Downloads, with the date and time added.</p>
+      </div>
+      <div class="warning">
+        <strong>Before you start</strong>
+        <p>
+          Downpen opens a separate minimized browser window, then opens and
+          closes a CodePen tab in it for every Pen. Leave that window alone. It
+          closes when the backup ends.
+        </p>
+      </div>
       <div class="actions">
         <button id="start" type="button">Start backup</button>
         <button id="stop" type="button" disabled>Stop backup</button>
       </div>
+      <p id="status" role="status">Ready to scan this profile's public Pens.</p>
+      <progress id="progress" hidden></progress>
+      <p id="estimate" hidden></p>
+      <ol id="results" aria-live="polite"></ol>
       <p class="note">
-        Exports are saved using your browser's normal download settings. You
-        must be signed in to CodePen in this browser.
+        You must be signed in to CodePen. A backup started from the toolbar
+        popup continues in its own tab.
       </p>
     </main>
     <script src="manager.js"></script>
